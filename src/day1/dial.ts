@@ -6,10 +6,13 @@ export class Dial {
 
     if (rotations >= 0) {
       this.current = rotations;
-      return;
+      return false;
     }
 
+    const prev = this.current;
     this.current = 100 + rotations;
+    // technically we don't cross zero if we start on zero
+    return prev !== 0;
   }
 
   public increase(amount: number) {
@@ -17,9 +20,12 @@ export class Dial {
 
     if (rotations <= 99) {
       this.current = rotations;
-      return;
+      return false;
     }
 
+    const prev = this.current;
     this.current = Math.abs(100 - rotations);
+    // technically we don't cross zero if we start on zero
+    return prev !== 0;
   }
 }
