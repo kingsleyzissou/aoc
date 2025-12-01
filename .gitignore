@@ -1,5 +1,3 @@
 input/*
 
-# Added by cargo
-
-/target
+node_modules/*
