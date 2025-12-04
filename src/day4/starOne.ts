@@ -1,13 +1,4 @@
-const DIRECTIONS = [
-  { x: -1, y: -1 },
-  { x: 0, y: -1 },
-  { x: 1, y: -1 },
-  { x: -1, y: 0 },
-  { x: 1, y: 0 },
-  { x: -1, y: 1 },
-  { x: 0, y: 1 },
-  { x: 1, y: 1 },
-] as const;
+import { DIRECTIONS } from './constants';
 
 export const starOne = (rolls: number[][]) => {
   let sum = 0;
