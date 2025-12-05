@@ -2,6 +2,7 @@ import { expect, describe, it } from 'bun:test';
 
 import { parseInput } from './parser';
 import { starOne } from './starOne';
+import { starTwo } from './starTwo';
 
 const input = `
 3-5
@@ -20,5 +21,9 @@ const input = `
 describe('day 5 sample tests', () => {
   it('should return a result of 3 from the sample input for star 1', () => {
     expect(starOne(parseInput(input))).toEqual(3);
+  });
+
+  it('should return a result of 14 from the sample input for star 2', () => {
+    expect(starTwo(parseInput(input))).toEqual(14);
   });
 });
