@@ -1,3 +1,4 @@
+import { accumulator } from './helpers';
 import type { Matrix } from './types';
 
 export const starOne = ({ operators, numbers }: Matrix) => {
@@ -5,13 +6,7 @@ export const starOne = ({ operators, numbers }: Matrix) => {
     return (
       acc +
       numbers[index]!.reduce(
-        (a, c) => {
-          if (operator === '+') {
-            return a + c;
-          }
-
-          return a * c;
-        },
+        accumulator(operator),
         // multiplying by zero will just turn
         // the series to 0. We need start the
         // accumulation with multiplying by 1
